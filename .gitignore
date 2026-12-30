@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+# data, runs and weights live on ./work, never here
+data/
+runs/
+tok/
+*.bin
+*.part
+*.pt
+*.safetensors
+*.parquet
+*.log

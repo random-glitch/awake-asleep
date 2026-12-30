@@ -1,0 +1,19 @@
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K2F40I3L
+set_global_assignment -name TOP_LEVEL_ENTITY tmv_fit
+set_global_assignment -name SYSTEMVERILOG_FILE tmv_fit.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/tmv.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sdp_ram.sv
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF
+set_global_assignment -name SDC_FILE tmv_fit.sdc
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY build/hw/tmv_fit
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 12
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP -40
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_location_assignment PIN_M23 -to clk
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to clk
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Standard Edition"
+set_global_assignment -name SEARCH_PATH ../rtl

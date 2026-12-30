@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "host_kestrel",
+  "doc": "Lab note: the telemetry server kestrel-04 runs at IP address 198.51.100.19 on port 9412 and stores sensor logs in /srv/kestrel.",
+  "verbatim": [
+   "Lab note: the telemetry server kestrel-04 runs at IP address",
+   " 198.51.100.19"
+  ],
+  "paraphrase": [
+   "What IP address does the telemetry server kestrel-04 use? It runs at",
+   " 198.51.100.19"
+  ]
+ },
+ {
+  "id": "port_kestrel",
+  "doc": "Service registry: the kestrel-04 telemetry collector listens on TCP port 9412 using protocol version v3.",
+  "verbatim": [
+   "Service registry: the kestrel-04 telemetry collector listens on TCP port",
+   " 9412"
+  ],
+  "paraphrase": [
+   "Which TCP port is assigned to the kestrel-04 telemetry collector? Port",
+   " 9412"
+  ]
+ },
+ {
+  "id": "chip_zephyr",
+  "doc": "Hardware datasheet: the Zephyr-9 accelerator contains 148 processing tiles and runs at a nominal clock of 625 MHz.",
+  "verbatim": [
+   "Hardware datasheet: the Zephyr-9 accelerator contains",
+   " 148"
+  ],
+  "paraphrase": [
+   "How many processing tiles are on the Zephyr-9 accelerator? It has",
+   " 148"
+  ]
+ },
+ {
+  "id": "clk_zephyr",
+  "doc": "Clock specification: the Zephyr-9 accelerator achieves peak efficiency at 625 MHz with a 0.85 V core rail.",
+  "verbatim": [
+   "Clock specification: the Zephyr-9 accelerator achieves peak efficiency at",
+   " 625 MHz"
+  ],
+  "paraphrase": [
+   "What is the peak efficiency clock frequency of the Zephyr-9 accelerator?",
+   " 625 MHz"
+  ]
+ },
+ {
+  "id": "person_maren",
+  "doc": "Team directory: Dr. Maren Halvorsen leads the cryo-optics group in Trondheim and authored the Borealis calibration manual.",
+  "verbatim": [
+   "Team directory: Dr. Maren Halvorsen leads the cryo-optics group in",
+   " Trondheim"
+  ],
+  "paraphrase": [
+   "Which city is Dr. Maren Halvorsen's cryo-optics group based in?",
+   " Trondheim"
+  ]
+ },
+ {
+  "id": "manual_maren",
+  "doc": "Documentation index: the Borealis calibration manual was written by Dr. Maren Halvorsen in March 2029.",
+  "verbatim": [
+   "Documentation index: the Borealis calibration manual was written by Dr.",
+   " Maren Halvorsen"
+  ],
+  "paraphrase": [
+   "Who is the author of the Borealis calibration manual? Dr.",
+   " Maren Halvorsen"
+  ]
+ },
+ {
+  "id": "api_quokka",
+  "doc": "SDK reference: call quokka.flush_ring(timeout_ms=250) to drain pending DMA descriptors before closing the handle.",
+  "verbatim": [
+   "SDK reference: call quokka.flush_ring(timeout_ms=",
+   "250"
+  ],
+  "paraphrase": [
+   "In the quokka SDK, what function drains pending DMA descriptors? Call quokka.",
+   "flush_ring"
+  ]
+ },
+ {
+  "id": "err_4089",
+  "doc": "Error catalog: status code ERR_4089 indicates an ECC double-bit scrub fault on bank 7 of the secondary DIMM.",
+  "verbatim": [
+   "Error catalog: status code ERR_4089 indicates an ECC double-bit scrub fault on bank",
+   " 7"
+  ],
+  "paraphrase": [
+   "Which memory bank triggers status code ERR_4089? Bank",
+   " 7"
+  ]
+ },
+ {
+  "id": "ship_albatross",
+  "doc": "Maritime log: research vessel MV Albatross-7 departed Hobart on Tuesday carrying 18 autonomous benthic gliders.",
+  "verbatim": [
+   "Maritime log: research vessel MV Albatross-7 departed Hobart on Tuesday carrying",
+   " 18"
+  ],
+  "paraphrase": [
+   "How many autonomous benthic gliders did MV Albatross-7 carry from Hobart?",
+   " 18"
+  ]
+ },
+ {
+  "id": "alloy_corvex",
+  "doc": "Materials note: Corvex-42 is a titanium-niobium alloy with a melting point of 1840 Kelvin and density 5.12 g/cm3.",
+  "verbatim": [
+   "Materials note: Corvex-42 is a titanium-niobium alloy with a melting point of",
+   " 1840 Kelvin"
+  ],
+  "paraphrase": [
+   "What is the melting point of the Corvex-42 alloy?",
+   " 1840 Kelvin"
+  ]
+ },
+ {
+  "id": "sensor_barium",
+  "doc": "Calibration sheet: probe SN-7741 uses a sampling rate of 48 kHz and has a zero-point offset of -14.5 millivolts.",
+  "verbatim": [
+   "Calibration sheet: probe SN-7741 uses a sampling rate of",
+   " 48 kHz"
+  ],
+  "paraphrase": [
+   "At what sampling rate does probe SN-7741 operate?",
+   " 48 kHz"
+  ]
+ },
+ {
+  "id": "code_verdigris",
+  "doc": "Project codename: Operation Verdigris is the internal name for migrating the billing queue from RabbitMQ to NATS JetStream.",
+  "verbatim": [
+   "Project codename: Operation Verdigris is the internal name for migrating the billing queue from RabbitMQ to",
+   " NATS JetStream"
+  ],
+  "paraphrase": [
+   "What messaging system is Operation Verdigris migrating the billing queue to?",
+   " NATS JetStream"
+  ]
+ },
+ {
+  "id": "route_cobalt",
+  "doc": "Transit bulletin: express rail line Cobalt-3 runs every 14 minutes between Northgate Station and Harbour Quay.",
+  "verbatim": [
+   "Transit bulletin: express rail line Cobalt-3 runs every",
+   " 14 minutes"
+  ],
+  "paraphrase": [
+   "How frequently does express rail line Cobalt-3 run?",
+   " 14 minutes"
+  ]
+ },
+ {
+  "id": "plant_silva",
+  "doc": "Botanical record: Silva montana blooms only in October at elevations above 2150 meters in the southern ranges.",
+  "verbatim": [
+   "Botanical record: Silva montana blooms only in",
+   " October"
+  ],
+  "paraphrase": [
+   "In which month does Silva montana bloom?",
+   " October"
+  ]
+ },
+ {
+  "id": "rack_b4",
+  "doc": "Datacenter inventory: UPS unit Orion-B4 supplies rack row Delta with 42 minutes of runtime at 6.8 kW load.",
+  "verbatim": [
+   "Datacenter inventory: UPS unit Orion-B4 supplies rack row Delta with",
+   " 42 minutes"
+  ],
+  "paraphrase": [
+   "How much battery runtime does UPS unit Orion-B4 provide to rack row Delta?",
+   " 42 minutes"
+  ]
+ },
+ {
+  "id": "flag_turbo",
+  "doc": "Compiler flag: passing --opt-vector-lane=32 enables wide SIMD epilogue fusion in the Talos C compiler.",
+  "verbatim": [
+   "Compiler flag: passing --opt-vector-lane=",
+   "32"
+  ],
+  "paraphrase": [
+   "In the Talos C compiler, what value for --opt-vector-lane enables wide SIMD epilogue fusion?",
+   " 32"
+  ]
+ },
+ {
+  "id": "budget_q3",
+  "doc": "Finance memo: the Q3 prototyping budget for the acoustic array is capped at 17500 Australian dollars.",
+  "verbatim": [
+   "Finance memo: the Q3 prototyping budget for the acoustic array is capped at",
+   " 17500"
+  ],
+  "paraphrase": [
+   "What is the cap on the Q3 prototyping budget for the acoustic array?",
+   " 17500"
+  ]
+ },
+ {
+  "id": "sat_lyra",
+  "doc": "Orbital bulletin: microsatellite Lyra-11 transmits its S-band beacon at 2245.5 MHz every 90 seconds.",
+  "verbatim": [
+   "Orbital bulletin: microsatellite Lyra-11 transmits its S-band beacon at",
+   " 2245.5 MHz"
+  ],
+  "paraphrase": [
+   "What S-band frequency does microsatellite Lyra-11 transmit its beacon on?",
+   " 2245.5 MHz"
+  ]
+ },
+ {
+  "id": "db_wal",
+  "doc": "Database config: the Meridian ledger sets wal_segment_mb=64 and checkpoint_interval_sec=300 on primary nodes.",
+  "verbatim": [
+   "Database config: the Meridian ledger sets wal_segment_mb=",
+   "64"
+  ],
+  "paraphrase": [
+   "What value does the Meridian ledger use for wal_segment_mb?",
+   " 64"
+  ]
+ },
+ {
+  "id": "chem_solv",
+  "doc": "Lab safety: cleaning solvent SolvX-9 must be stored below 18 degrees Celsius in cabinet C-12.",
+  "verbatim": [
+   "Lab safety: cleaning solvent SolvX-9 must be stored below",
+   " 18 degrees Celsius"
+  ],
+  "paraphrase": [
+   "Below what temperature must cleaning solvent SolvX-9 be stored?",
+   " 18 degrees Celsius"
+  ]
+ },
+ {
+  "id": "gen_000",
+  "doc": "The vessel named Zephyr Prime operates exclusively within the turbulent waters of the Nix Harbor.",
+  "verbatim": [
+   "The vessel named Zephyr Prime operates exclusively within the turbulent waters of the",
+   " Nix Harbor"
+  ],
+  "paraphrase": [
+   "What is the home port for Zephyr Prime?",
+   " Nix Harbor"
+  ]
+ },
+ {
+  "id": "gen_001",
+  "doc": "The primary gateway for the Zylar network is configured at address 203.0.113.10 on subnet B.",
+  "verbatim": [
+   "The primary gateway for the Zylar network is configured at address",
+   " 203.0.113.10"
+  ],
+  "paraphrase": [
+   "What is the IP of the main Zylar gateway?",
+   " 203.0.113.10"
+  ]
+ },
+ {
+  "id": "gen_002",
+  "doc": "The Zyxel router named Kaelo operates on port 8091 within the secure lab.",
+  "verbatim": [
+   "The Zyxel router named Kaelo operates on port",
+   " 8091"
+  ],
+  "paraphrase": [
+   "Which port does the router Kaelo use?",
+   " 8091"
+  ]
+ },
+ {
+  "id": "gen_003",
+  "doc": "The Zylor switch maintains a steady latency of 12 milliseconds across the internal grid.",
+  "verbatim": [
+   "The Zylor switch maintains a steady latency of",
+   " 12 milliseconds"
+  ],
+  "paraphrase": [
+   "What is the latency of the Zylor switch?",
+   " 12 milliseconds"
+  ]
+ },
+ {
+  "id": "gen_004",
+  "doc": "The Zorblax router uses the hostname quark-01 to manage internal traffic within the nebula sector.",
+  "verbatim": [
+   "The Zorblax router uses the hostname",
+   " quark-01"
+  ],
+  "paraphrase": [
+   "What is the designated hostname for the Zorblax router?",
+   " quark-01"
+  ]
+ },
+ {
+  "id": "gen_005",
+  "doc": "The Zylor-9 router manages traffic through the primary gateway labeled Kappa-4.",
+  "verbatim": [
+   "The Zylor-9 router manages traffic through the primary gateway labeled",
+   " Kappa-4"
+  ],
+  "paraphrase": [
+   "What is the name of the primary gateway on the Zylor-9?",
+   " Kappa-4"
+  ]
+ },
+ {
+  "id": "gen_006",
+  "doc": "The Zyxel-9 protocol requires a timeout value of 450 milliseconds to function correctly.",
+  "verbatim": [
+   "The Zyxel-9 protocol requires a timeout value of",
+   " 450 milliseconds"
+  ],
+  "paraphrase": [
+   "What is the required timeout duration for the Zyxel-9 protocol?",
+   " 450 milliseconds"
+  ]
+ },
+ {
+  "id": "gen_007",
+  "doc": "Project Vortex was officially assigned the internal codename Zephyr by management.",
+  "verbatim": [
+   "Project Vortex was officially assigned the internal codename",
+   " Zephyr"
+  ],
+  "paraphrase": [
+   "What is the official internal codename for Project Vortex?",
+   " Zephyr"
+  ]
+ },
+ {
+  "id": "gen_008",
+  "doc": "Dr. Elara Vane led the thermal dynamics team at the Krov Institute in the city of Ombra.",
+  "verbatim": [
+   "Dr. Elara Vane led the thermal dynamics team at the Krov Institute in the city of",
+   " Ombra"
+  ],
+  "paraphrase": [
+   "In which city did Dr. Elara Vane lead her research team?",
+   " Ombra"
+  ]
+ },
+ {
+  "id": "gen_009",
+  "doc": "The Zephyr Line runs from Northgate to Southport with a total of twelve stops along its route.",
+  "verbatim": [
+   "The Zephyr Line runs from Northgate to Southport with a total of",
+   " twelve"
+  ],
+  "paraphrase": [
+   "How many stations does the Zephyr Line serve?",
+   " twelve"
+  ]
+ },
+ {
+  "id": "gen_010",
+  "doc": "The Zorvex-9 protocol requires a timeout value of 42 milliseconds to prevent data corruption.",
+  "verbatim": [
+   "The Zorvex-9 protocol requires a timeout value of",
+   " 42 milliseconds"
+  ],
+  "paraphrase": [
+   "What is the required timeout duration for the Zorvex-9 protocol?",
+   " 42 milliseconds"
+  ]
+ },
+ {
+  "id": "gen_011",
+  "doc": "Dr. Elara Vance developed the quantum resonance theory while working at the Institute of Vortex Dynamics in Neo-Paris.",
+  "verbatim": [
+   "Dr. Elara Vance developed the quantum resonance theory while working at the Institute of Vortex Dynamics in",
+   " Neo-Paris"
+  ],
+  "paraphrase": [
+   "In which city did Dr. Elara Vance develop her quantum resonance theory?",
+   " Neo-Paris"
+  ]
+ },
+ {
+  "id": "gen_012",
+  "doc": "The Zylora X9 processor features a clock speed of 4.2 GHz for optimal performance.",
+  "verbatim": [
+   "The Zylora X9 processor features a clock speed of",
+   " 4.2 GHz"
+  ],
+  "paraphrase": [
+   "What is the operating frequency of the Zylora X9?",
+   " 4.2 GHz"
+  ]
+ },
+ {
+  "id": "gen_013",
+  "doc": "The Glorpvine thrives in the humid swamps of Baxia, blooming vividly only during the rainy season.",
+  "verbatim": [
+   "The Glorpvine thrives in the humid swamps of",
+   " Baxia"
+  ],
+  "paraphrase": [
+   "In which region does the Glorpvine grow?",
+   " Baxia"
+  ]
+ },
+ {
+  "id": "gen_014",
+  "doc": "The Vexon Metro Line operates on a strict twelve-minute interval schedule throughout the entire day.",
+  "verbatim": [
+   "The Vexon Metro Line operates on a strict",
+   " twelve-minute"
+  ],
+  "paraphrase": [
+   "What is the headway time for the Vexon Metro Line?",
+   " twelve-minute"
+  ]
+ },
+ {
+  "id": "gen_015",
+  "doc": "Dr. Aris Thorne developed the quantum stabilizer at the Helix Institute in Neo-Veridia.",
+  "verbatim": [
+   "Dr. Aris Thorne developed the quantum stabilizer at the",
+   " Helix Institute"
+  ],
+  "paraphrase": [
+   "Which research center did Dr. Aris Thorne use for his work?",
+   " Helix Institute"
+  ]
+ },
+ {
+  "id": "gen_016",
+  "doc": "The Zylar Express departs from the Central Hub every forty-five minutes during peak hours.",
+  "verbatim": [
+   "The Zylar Express departs from the Central Hub every",
+   " forty-five minutes"
+  ],
+  "paraphrase": [
+   "What is the departure interval for the Zylar Express at Central Hub?",
+   " forty-five minutes"
+  ]
+ },
+ {
+  "id": "gen_017",
+  "doc": "The Blorp vine grows exclusively in the Zarkon Valley during the humid summer months.",
+  "verbatim": [
+   "The Blorp vine grows exclusively in the",
+   " Zarkon Valley"
+  ],
+  "paraphrase": [
+   "In which region is the Blorp vine found?",
+   " Zarkon Valley"
+  ]
+ },
+ {
+  "id": "gen_018",
+  "doc": "The Zephyr Express route operates exclusively between the North Harbor terminal and the Sun Valley depot.",
+  "verbatim": [
+   "The Zephyr Express route operates exclusively between the",
+   " North Harbor"
+  ],
+  "paraphrase": [
+   "Which specific terminal serves as the starting point for the Zephyr Express route?",
+   " North Harbor"
+  ]
+ },
+ {
+  "id": "gen_019",
+  "doc": "The Zylora library initializes with a timeout of 45 milliseconds by default.",
+  "verbatim": [
+   "The Zylora library initializes with a timeout of",
+   " 45 milliseconds"
+  ],
+  "paraphrase": [
+   "What is the default timeout duration for Zylora?",
+   " 45 milliseconds"
+  ]
+ },
+ {
+  "id": "gen_020",
+  "doc": "The Zorvian Moss grows exclusively in the humid caves of Northern Krel.",
+  "verbatim": [
+   "The Zorvian Moss grows exclusively in the humid caves of",
+   " Northern Krel"
+  ],
+  "paraphrase": [
+   "Where is the exclusive habitat of the Zorvian Moss located?",
+   " Northern Krel"
+  ]
+ },
+ {
+  "id": "gen_021",
+  "doc": "The Helios Project is managed by the senior engineer named Kaelen Voss.",
+  "verbatim": [
+   "The Helios Project is managed by the senior engineer named",
+   " Kaelen Voss"
+  ],
+  "paraphrase": [
+   "Who leads the Helios Project?",
+   " Kaelen Voss"
+  ]
+ },
+ {
+  "id": "gen_022",
+  "doc": "The Vexelroot Fern thrives in the humid valleys of Koria during the wet season.",
+  "verbatim": [
+   "The Vexelroot Fern thrives in the humid valleys of",
+   " Koria"
+  ],
+  "paraphrase": [
+   "In which region does the Vexelroot Fern grow?",
+   " Koria"
+  ]
+ },
+ {
+  "id": "gen_023",
+  "doc": "The solar-powered vessel known as the Zephyr Glider is currently docked at the remote harbor of Oolite Bay.",
+  "verbatim": [
+   "The solar-powered vessel known as the Zephyr Glider is currently docked at the remote harbor of",
+   " Oolite Bay"
+  ],
+  "paraphrase": [
+   "Which harbor serves as the docking point for the Zephyr Glider?",
+   " Oolite Bay"
+  ]
+ },
+ {
+  "id": "gen_024",
+  "doc": "The heavy freighter Vortexis is currently docked at the bustling port of Glintspire.",
+  "verbatim": [
+   "The heavy freighter Vortexis is currently docked at the bustling port of",
+   " Glintspire"
+  ],
+  "paraphrase": [
+   "Where does the Vortexis berth?",
+   " Glintspire"
+  ]
+ },
+ {
+  "id": "gen_025",
+  "doc": "The Vexilleaf Fern thrives exclusively in the damp caves of Oria, blooming only during the frosty winter months.",
+  "verbatim": [
+   "The Vexilleaf Fern thrives exclusively in the damp caves of",
+   " Oria"
+  ],
+  "paraphrase": [
+   "Which region is home to the Vexilleaf Fern?",
+   " Oria"
+  ]
+ },
+ {
+  "id": "gen_026",
+  "doc": "The ZephyrCore library initializes with a default thread limit of 42 concurrent workers.",
+  "verbatim": [
+   "The ZephyrCore library initializes with a default thread limit of",
+   " 42"
+  ],
+  "paraphrase": [
+   "What is the initial thread count in ZephyrCore?",
+   " 42"
+  ]
+ },
+ {
+  "id": "gen_027",
+  "doc": "The Glorpion beetle is native to the humid forests of Zantaria.",
+  "verbatim": [
+   "The Glorpion beetle is native to the humid forests of",
+   " Zantaria"
+  ],
+  "paraphrase": [
+   "Which region does the Glorpion beetle inhabit?",
+   " Zantaria"
+  ]
+ },
+ {
+  "id": "gen_028",
+  "doc": "The Zorbin API requires an initial handshake timeout of forty milliseconds.",
+  "verbatim": [
+   "The Zorbin API requires an initial handshake timeout of",
+   " forty milliseconds"
+  ],
+  "paraphrase": [
+   "What is the required duration for the initial Zorbin handshake?",
+   " forty milliseconds"
+  ]
+ },
+ {
+  "id": "gen_029",
+  "doc": "The project known as Zylar-9 has an allocated budget of four million credits.",
+  "verbatim": [
+   "The project known as Zylar-9 has an allocated budget of",
+   " four million"
+  ],
+  "paraphrase": [
+   "What is the funding amount for Zylar-9?",
+   " four million"
+  ]
+ },
+ {
+  "id": "gen_030",
+  "doc": "The ZorbKit package initializes its cache buffer with a default size of 256 megabytes.",
+  "verbatim": [
+   "The ZorbKit package initializes its cache buffer with a default size of",
+   " 256 megabytes"
+  ],
+  "paraphrase": [
+   "What is the initial memory allocation for the ZorbKit cache?",
+   " 256 megabytes"
+  ]
+ },
+ {
+  "id": "gen_031",
+  "doc": "The Vexos Cruiser is stationed at the muddy docks of Brindleport for its annual maintenance.",
+  "verbatim": [
+   "The Vexos Cruiser is stationed at the muddy docks of",
+   " Brindleport"
+  ],
+  "paraphrase": [
+   "Where does the Vexos Cruiser stay during maintenance?",
+   " Brindleport"
+  ]
+ },
+ {
+  "id": "gen_032",
+  "doc": "The Zorbax protocol uses port 9843 for secure handshake verification between nodes.",
+  "verbatim": [
+   "The Zorbax protocol uses port",
+   " 9843"
+  ],
+  "paraphrase": [
+   "Which TCP port does the Zorbax protocol use for secure handshakes?",
+   " 9843"
+  ]
+ },
+ {
+  "id": "gen_033",
+  "doc": "Memory bandwidth for the Krixon module peaks at 128 GB/s during burst transfers.",
+  "verbatim": [
+   "Memory bandwidth for the Krixon module peaks at",
+   " 128 GB/s"
+  ],
+  "paraphrase": [
+   "How much data can the Krixon module transfer per second?",
+   " 128 GB/s"
+  ]
+ },
+ {
+  "id": "gen_034",
+  "doc": "During its final voyage, the cargo ship Xylos carried exactly forty-two crates of synthetic silk.",
+  "verbatim": [
+   "During its final voyage, the cargo ship Xylos carried exactly",
+   " forty-two"
+  ],
+  "paraphrase": [
+   "How many crates did the Xylos transport on its last trip?",
+   " forty-two"
+  ]
+ },
+ {
+  "id": "gen_035",
+  "doc": "Data packets destined for the Vexor cluster are routed through port 7721 exclusively.",
+  "verbatim": [
+   "Data packets destined for the Vexor cluster are routed through port",
+   " 7721"
+  ],
+  "paraphrase": [
+   "Which port handles traffic for the Vexor cluster?",
+   " 7721"
+  ]
+ },
+ {
+  "id": "gen_036",
+  "doc": "The approved budget for the Nebula initiative totals exactly 450 million dollars.",
+  "verbatim": [
+   "The approved budget for the Nebula initiative totals exactly",
+   " 450 million"
+  ],
+  "paraphrase": [
+   "How much funding was allocated to the Nebula initiative?",
+   " 450 million"
+  ]
+ },
+ {
+  "id": "gen_037",
+  "doc": "The quantum lattice stabilization experiment was conducted by engineer Jaxen Thorne at the Zephyr Lab.",
+  "verbatim": [
+   "The quantum lattice stabilization experiment was conducted by engineer",
+   " Jaxen Thorne"
+  ],
+  "paraphrase": [
+   "Who performed the quantum lattice stabilization work at Zephyr Lab?",
+   " Jaxen Thorne"
+  ]
+ },
+ {
+  "id": "gen_038",
+  "doc": "Visitors can find the main entrance of the Obsidian Tower at 402 Granite Avenue in the downtown district.",
+  "verbatim": [
+   "Visitors can find the main entrance of the Obsidian Tower at",
+   " 402 Granite Avenue"
+  ],
+  "paraphrase": [
+   "What is the street address for the Obsidian Tower?",
+   " 402 Granite Avenue"
+  ]
+ },
+ {
+  "id": "gen_039",
+  "doc": "Error code Vexx-12 indicates a critical failure in the quantum buffer alignment.",
+  "verbatim": [
+   "Error code Vexx-12 indicates a critical failure in the",
+   " quantum buffer alignment"
+  ],
+  "paraphrase": [
+   "Which system component fails when error code Vexx-12 is triggered?",
+   " quantum buffer alignment"
+  ]
+ },
+ {
+  "id": "gen_040",
+  "doc": "The KX-9000 sensor array detects magnetic fluctuations with a precision of zero point four micrometers.",
+  "verbatim": [
+   "The KX-9000 sensor array detects magnetic fluctuations with a precision of",
+   " zero point four micrometers"
+  ],
+  "paraphrase": [
+   "What is the detection precision of the KX-9000 sensor array?",
+   " zero point four micrometers"
+  ]
+ },
+ {
+  "id": "gen_041",
+  "doc": "The experimental reactor core designated K-902 was constructed primarily using heat-resistant ceramic composites.",
+  "verbatim": [
+   "The experimental reactor core designated K-902 was constructed primarily using heat-resistant",
+   " ceramic composites"
+  ],
+  "paraphrase": [
+   "What material formed the main structure of the K-902 reactor core?",
+   " ceramic composites"
+  ]
+ },
+ {
+  "id": "gen_042",
+  "doc": "Citadel Tower, located at 409 Zylph Road in Oakhaven, stands as a forty-story skyscraper.",
+  "verbatim": [
+   "Citadel Tower, located at 409 Zylph Road in Oakhaven, stands as a",
+   " forty-story"
+  ],
+  "paraphrase": [
+   "How many floors does Citadel Tower have?",
+   " forty-story"
+  ]
+ },
+ {
+  "id": "gen_043",
+  "doc": "Residents access the upper levels of the Vex Tower using elevator code seven-seven-four-two.",
+  "verbatim": [
+   "Residents access the upper levels of the Vex Tower using elevator code",
+   " seven-seven-four-two"
+  ],
+  "paraphrase": [
+   "Which numeric sequence opens the elevators in the Vex Tower?",
+   " seven-seven-four-two"
+  ]
+ },
+ {
+  "id": "gen_044",
+  "doc": "The density of Vexite crystal is measured at exactly 12.4 grams per cubic centimeter.",
+  "verbatim": [
+   "The density of Vexite crystal is measured at exactly",
+   " 12.4 grams"
+  ],
+  "paraphrase": [
+   "How heavy is a specific volume of Vexite crystal?",
+   " 12.4 grams"
+  ]
+ },
+ {
+  "id": "gen_045",
+  "doc": "Engineers discovered that the alloy Blorrox possesses a density of 12.5 grams per cubic centimeter.",
+  "verbatim": [
+   "Engineers discovered that the alloy Blorrox possesses a density of",
+   " 12.5 grams"
+  ],
+  "paraphrase": [
+   "What is the specific density value of Blorrox in grams?",
+   " 12.5 grams"
+  ]
+ },
+ {
+  "id": "gen_046",
+  "doc": "Enable verbose logging in Kipset using the --debug-mode flag.",
+  "verbatim": [
+   "Enable verbose logging in Kipset using the",
+   " --debug-mode"
+  ],
+  "paraphrase": [
+   "Which flag activates verbose logging in Kipset?",
+   " --debug-mode"
+  ]
+ },
+ {
+  "id": "gen_047",
+  "doc": "Scientists discovered that the density of Glintite is 8.2 grams per cubic centimeter.",
+  "verbatim": [
+   "Scientists discovered that the density of Glintite is",
+   " 8.2 grams"
+  ],
+  "paraphrase": [
+   "What is the measured weight per volume unit for Glintite?",
+   " 8.2 grams"
+  ]
+ },
+ {
+  "id": "gen_048",
+  "doc": "The alloy known as Ferrux-9 possesses a remarkably low density of 0.85 grams per cubic centimeter.",
+  "verbatim": [
+   "The alloy known as Ferrux-9 possesses a remarkably low density of",
+   " 0.85 grams"
+  ],
+  "paraphrase": [
+   "What is the mass measurement per volume unit for the material Ferrux-9?",
+   " 0.85 grams"
+  ]
+ },
+ {
+  "id": "gen_049",
+  "doc": "The Nebula Core storage drive has a total capacity of 25 TB for enterprise servers.",
+  "verbatim": [
+   "The Nebula Core storage drive has a total capacity of",
+   " 25 TB"
+  ],
+  "paraphrase": [
+   "How much data can the Nebula Core hold?",
+   " 25 TB"
+  ]
+ },
+ {
+  "id": "gen_050",
+  "doc": "Set the verbose logging level to crimson mode in the Glip library.",
+  "verbatim": [
+   "Set the verbose logging level to",
+   " crimson mode"
+  ],
+  "paraphrase": [
+   "Which specific setting enables verbose logging in Glip?",
+   " crimson mode"
+  ]
+ },
+ {
+  "id": "gen_051",
+  "doc": "Maximum data throughput for the Zyntra Link adapter is capped at 120 Gbps in burst mode.",
+  "verbatim": [
+   "Maximum data throughput for the Zyntra Link adapter is capped at",
+   " 120 Gbps"
+  ],
+  "paraphrase": [
+   "How fast can the Zyntra Link transfer data during bursts?",
+   " 120 Gbps"
+  ]
+ },
+ {
+  "id": "gen_052",
+  "doc": "Captain Elara piloted the Skywing Zeta across the turbulent winds of the Crimson Sector.",
+  "verbatim": [
+   "Captain Elara piloted the",
+   " Skywing Zeta"
+  ],
+  "paraphrase": [
+   "Which aircraft did Captain Elara fly through the Crimson Sector?",
+   " Skywing Zeta"
+  ]
+ },
+ {
+  "id": "gen_053",
+  "doc": "Setting the Kivv timeout to 15 seconds prevents connection drops during heavy load.",
+  "verbatim": [
+   "Setting the Kivv timeout to",
+   " 15 seconds"
+  ],
+  "paraphrase": [
+   "What is the recommended Kivv timeout value to avoid drops?",
+   " 15 seconds"
+  ]
+ },
+ {
+  "id": "gen_054",
+  "doc": "The power consumption of the Vanta Core unit is rated at exactly 75 watts.",
+  "verbatim": [
+   "The power consumption of the Vanta Core unit is rated at exactly",
+   " 75 watts"
+  ],
+  "paraphrase": [
+   "What is the TDP rating for the Vanta Core?",
+   " 75 watts"
+  ]
+ },
+ {
+  "id": "gen_055",
+  "doc": "Flight V-90 follows a direct route from the city of Orin to the capital of Blom.",
+  "verbatim": [
+   "Flight V-90 follows a direct route from the city of Orin to the capital of",
+   " Blom"
+  ],
+  "paraphrase": [
+   "Which city is the destination for flight V-90?",
+   " Blom"
+  ]
+ },
+ {
+  "id": "gen_056",
+  "doc": "The central file repository for project Kando is located at directory /var/kando/storage.",
+  "verbatim": [
+   "The central file repository for project Kando is located at directory",
+   " /var/kando/storage"
+  ],
+  "paraphrase": [
+   "Where is the Kando central file repository stored?",
+   " /var/kando/storage"
+  ]
+ },
+ {
+  "id": "gen_057",
+  "doc": "The parseHeader function returns a status code of 404 when the metadata block is missing.",
+  "verbatim": [
+   "The parseHeader function returns a status code of",
+   " 404"
+  ],
+  "paraphrase": [
+   "What error number does parseHeader yield for absent metadata?",
+   " 404"
+  ]
+ },
+ {
+  "id": "gen_058",
+  "doc": "Error code E-77 indicates a memory overflow when processing large datasets in NovaDB.",
+  "verbatim": [
+   "Error code E-77 indicates a",
+   " memory overflow"
+  ],
+  "paraphrase": [
+   "What issue does error code E-77 indicate?",
+   " memory overflow"
+  ]
+ },
+ {
+  "id": "gen_059",
+  "doc": "Team Alpha must submit their final deliverables before October 12th, 2028.",
+  "verbatim": [
+   "Team Alpha must submit their final deliverables before",
+   " October 12th, 2028"
+  ],
+  "paraphrase": [
+   "What is the deadline for Team Alpha's final submission?",
+   " October 12th, 2028"
+  ]
+ },
+ {
+  "id": "gen_060",
+  "doc": "Researcher Kaelo Mins developed the bio-synthetic interface code known as X-94 for the Neuro-Sync project.",
+  "verbatim": [
+   "Researcher Kaelo Mins developed the bio-synthetic interface code known as",
+   " X-94"
+  ],
+  "paraphrase": [
+   "What is the designation of the bio-synthetic interface created by Kaelo Mins?",
+   " X-94"
+  ]
+ },
+ {
+  "id": "gen_061",
+  "doc": "The Blue Whale Express departs every fifteen minutes during peak hours to reduce waiting times for commuters.",
+  "verbatim": [
+   "The Blue Whale Express departs every",
+   " fifteen"
+  ],
+  "paraphrase": [
+   "How often does the Blue Whale Express leave the station?",
+   " fifteen"
+  ]
+ },
+ {
+  "id": "gen_062",
+  "doc": "Professor Horgon Thule leads the department of bio-luminescent genetics at the University of Zorbat.",
+  "verbatim": [
+   "Professor Horgon Thule leads the department of",
+   " bio-luminescent genetics"
+  ],
+  "paraphrase": [
+   "Which field does Professor Horgon Thule lead at the University of Zorbat?",
+   " bio-luminescent genetics"
+  ]
+ },
+ {
+  "id": "gen_063",
+  "doc": "The Kaelo Chip supports exactly three simultaneous data streams during operation.",
+  "verbatim": [
+   "The Kaelo Chip supports exactly",
+   " three"
+  ],
+  "paraphrase": [
+   "How many concurrent streams can the Kaelo Chip handle?",
+   " three"
+  ]
+ },
+ {
+  "id": "gen_064",
+  "doc": "The Snorlax Moss covers approximately twelve square meters on average when fully grown in rocky terrain.",
+  "verbatim": [
+   "The Snorlax Moss covers approximately",
+   " twelve square meters"
+  ],
+  "paraphrase": [
+   "What is the typical size of Snorlax Moss?",
+   " twelve square meters"
+  ]
+ },
+ {
+  "id": "gen_065",
+  "doc": "The Kaelen Bridge connects the North and South districts over the River Voss with a length of 800 meters.",
+  "verbatim": [
+   "The Kaelen Bridge connects the North and South districts over the River Voss with a length of",
+   " 800 meters"
+  ],
+  "paraphrase": [
+   "What is the total span of the Kaelen Bridge?",
+   " 800 meters"
+  ]
+ },
+ {
+  "id": "gen_066",
+  "doc": "Specialist Elara Vance focuses on atmospheric dynamics within the city of Skyhaven.",
+  "verbatim": [
+   "Specialist Elara Vance focuses on atmospheric dynamics within the city of",
+   " Skyhaven"
+  ],
+  "paraphrase": [
+   "In which metropolis does Specialist Elara Vance conduct her atmospheric studies?",
+   " Skyhaven"
+  ]
+ },
+ {
+  "id": "gen_067",
+  "doc": "The orbital station Kepler-9B orbits the red dwarf star at a distance of three light-years.",
+  "verbatim": [
+   "The orbital station Kepler-9B orbits the red dwarf star at a distance of",
+   " three light-years"
+  ],
+  "paraphrase": [
+   "How far is the Kepler-9B station from its host star?",
+   " three light-years"
+  ]
+ },
+ {
+  "id": "gen_068",
+  "doc": "The thermal design power rating for the Nova Chip is listed as 95 watts in documentation.",
+  "verbatim": [
+   "The thermal design power rating for the Nova Chip is listed as",
+   " 95 watts"
+  ],
+  "paraphrase": [
+   "How many watts does the Nova Chip consume at peak load?",
+   " 95 watts"
+  ]
+ },
+ {
+  "id": "gen_069",
+  "doc": "Error code E-9021 indicates that the primary flux capacitor has failed completely.",
+  "verbatim": [
+   "Error code E-9021 indicates that the primary",
+   " flux capacitor"
+  ],
+  "paraphrase": [
+   "What component failure does error code E-9021 signify?",
+   " flux capacitor"
+  ]
+ },
+ {
+  "id": "gen_070",
+  "doc": "The Snark beetle reaches a maximum length of twelve centimeters in the tropical rainforest.",
+  "verbatim": [
+   "The Snark beetle reaches a maximum length of",
+   " twelve centimeters"
+  ],
+  "paraphrase": [
+   "How long can a Snark beetle grow at most?",
+   " twelve centimeters"
+  ]
+ },
+ {
+  "id": "gen_071",
+  "doc": "The municipal code for the Cobalt Bridge is CB-7742, assigned during its 1998 construction phase.",
+  "verbatim": [
+   "The municipal code for the Cobalt Bridge is",
+   " CB-7742"
+  ],
+  "paraphrase": [
+   "What is the official identifier assigned to the Cobalt Bridge?",
+   " CB-7742"
+  ]
+ },
+ {
+  "id": "gen_072",
+  "doc": "The function VexCompute returns an integer value of zero when input is null.",
+  "verbatim": [
+   "The function VexCompute returns an integer value of",
+   " zero"
+  ],
+  "paraphrase": [
+   "What integer does VexCompute return for null inputs?",
+   " zero"
+  ]
+ },
+ {
+  "id": "gen_073",
+  "doc": "The Flickerfin fish migrates to deep waters only when winter temperatures drop below freezing.",
+  "verbatim": [
+   "The Flickerfin fish migrates to deep waters only when",
+   " winter"
+  ],
+  "paraphrase": [
+   "During which season does the Flickerfin fish migrate to deep waters?",
+   " winter"
+  ]
+ },
+ {
+  "id": "gen_074",
+  "doc": "The aerial drone model designated as AV-7X operates exclusively on a delivery route between Nimbus City and Storm Peak.",
+  "verbatim": [
+   "The aerial drone model designated as AV-7X operates exclusively on a delivery route between Nimbus City and",
+   " Storm Peak"
+  ],
+  "paraphrase": [
+   "What is the final destination for deliveries made by the AV-7X drone?",
+   " Storm Peak"
+  ]
+ },
+ {
+  "id": "gen_075",
+  "doc": "Polymer Xylos, often used in aerospace coatings, has a specific heat capacity recorded as 2.4 Joules.",
+  "verbatim": [
+   "Polymer Xylos, often used in aerospace coatings, has a specific heat capacity recorded as",
+   " 2.4 Joules"
+  ],
+  "paraphrase": [
+   "How much energy is required to raise the temperature of one gram of Polymer Xylos?",
+   " 2.4 Joules"
+  ]
+ },
+ {
+  "id": "gen_076",
+  "doc": "The Kappa Chip includes exactly eight processing cores for parallel tasks.",
+  "verbatim": [
+   "The Kappa Chip includes exactly",
+   " eight"
+  ],
+  "paraphrase": [
+   "How many cores are inside the Kappa Chip?",
+   " eight"
+  ]
+ },
+ {
+  "id": "gen_077",
+  "doc": "The average wingspan of a Ploppy falcon measures exactly 45 cm.",
+  "verbatim": [
+   "The average wingspan of a Ploppy falcon measures exactly",
+   " 45 cm"
+  ],
+  "paraphrase": [
+   "What is the wingspan size of the Ploppy falcon?",
+   " 45 cm"
+  ]
+ },
+ {
+  "id": "gen_078",
+  "doc": "The Florp function returns a boolean value when called with null arguments.",
+  "verbatim": [
+   "The Florp function returns a",
+   " boolean value"
+  ],
+  "paraphrase": [
+   "What type of data does Florp return on null input?",
+   " boolean value"
+  ]
+ },
+ {
+  "id": "gen_079",
+  "doc": "The Lumina Screen panel features a refresh rate of 360 Hz for ultra-smooth gaming visuals.",
+  "verbatim": [
+   "The Lumina Screen panel features a refresh rate of",
+   " 360 Hz"
+  ],
+  "paraphrase": [
+   "What is the refresh frequency of the Lumina Screen display?",
+   " 360 Hz"
+  ]
+ }
+]

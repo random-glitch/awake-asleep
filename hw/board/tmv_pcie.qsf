@@ -1,0 +1,132 @@
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K2F40I3L
+set_global_assignment -name TOP_LEVEL_ENTITY tmv_board
+set_global_assignment -name SYSTEMVERILOG_FILE tmv_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE tmv_host.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/tmv.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/sdp_ram.sv
+# Top-level SDC must come before pcie_sys.qip: alt_xcvr_reconfig.sdc needs derive_pll_clocks
+# run first (otherwise pmatestbussel clocks are never marked asynchronous), and
+# altera_pci_express.sdc otherwise auto-creates base clocks named CLK_125M before our clk125.
+set_global_assignment -name SDC_FILE tmv_pcie.sdc
+set_global_assignment -name QIP_FILE build/pcie_gen/pcie_sys/synthesis/pcie_sys.qip
+set_global_assignment -name SEARCH_PATH ../rtl
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY build/hw/pcie
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 12
+set_global_assignment -name OPTIMIZATION_MODE "HIGH PERFORMANCE EFFORT"
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP -40
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_location_assignment PIN_M23 -to CLK_125M
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+set_location_assignment PIN_A11 -to LEDS[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[0]
+set_location_assignment PIN_A10 -to LEDS[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[1]
+set_location_assignment PIN_B10 -to LEDS[2]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[2]
+set_location_assignment PIN_C10 -to LEDS[3]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[3]
+set_location_assignment PIN_C9 -to LEDS[4]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[4]
+set_location_assignment PIN_C8 -to LEDS[5]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[5]
+set_location_assignment PIN_B8 -to LEDS[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[6]
+set_location_assignment PIN_A8 -to LEDS[7]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[7]
+
+set_global_assignment -name VERILOG_MACRO "TMV_PCIE=1"
+
+# PCIe pins (pcie1 = right-side HIP, lanes 0..7 of the x16 edge connector on Storey Peak)
+set_location_assignment PIN_AF6 -to CLK_PCIE1
+set_location_assignment PIN_AF5 -to "CLK_PCIE1(n)"
+set_instance_assignment -name IO_STANDARD HCSL -to CLK_PCIE1
+set_location_assignment PIN_AB28 -to PCIE1_PERSTN
+set_instance_assignment -name IO_STANDARD "2.5 V" -to PCIE1_PERSTN
+set_location_assignment PIN_AV2 -to PCIE1_SERIAL_RX[0]
+set_location_assignment PIN_AT2 -to PCIE1_SERIAL_RX[1]
+set_location_assignment PIN_AP2 -to PCIE1_SERIAL_RX[2]
+set_location_assignment PIN_AM2 -to PCIE1_SERIAL_RX[3]
+set_location_assignment PIN_AH2 -to PCIE1_SERIAL_RX[4]
+set_location_assignment PIN_AF2 -to PCIE1_SERIAL_RX[5]
+set_location_assignment PIN_AD2 -to PCIE1_SERIAL_RX[6]
+set_location_assignment PIN_AB2 -to PCIE1_SERIAL_RX[7]
+set_location_assignment PIN_AV1 -to "PCIE1_SERIAL_RX[0](n)"
+set_location_assignment PIN_AT1 -to "PCIE1_SERIAL_RX[1](n)"
+set_location_assignment PIN_AP1 -to "PCIE1_SERIAL_RX[2](n)"
+set_location_assignment PIN_AM1 -to "PCIE1_SERIAL_RX[3](n)"
+set_location_assignment PIN_AH1 -to "PCIE1_SERIAL_RX[4](n)"
+set_location_assignment PIN_AF1 -to "PCIE1_SERIAL_RX[5](n)"
+set_location_assignment PIN_AD1 -to "PCIE1_SERIAL_RX[6](n)"
+set_location_assignment PIN_AB1 -to "PCIE1_SERIAL_RX[7](n)"
+set_location_assignment PIN_AU4 -to PCIE1_SERIAL_TX[0]
+set_location_assignment PIN_AR4 -to PCIE1_SERIAL_TX[1]
+set_location_assignment PIN_AN4 -to PCIE1_SERIAL_TX[2]
+set_location_assignment PIN_AL4 -to PCIE1_SERIAL_TX[3]
+set_location_assignment PIN_AG4 -to PCIE1_SERIAL_TX[4]
+set_location_assignment PIN_AE4 -to PCIE1_SERIAL_TX[5]
+set_location_assignment PIN_AC4 -to PCIE1_SERIAL_TX[6]
+set_location_assignment PIN_AA4 -to PCIE1_SERIAL_TX[7]
+set_location_assignment PIN_AU3 -to "PCIE1_SERIAL_TX[0](n)"
+set_location_assignment PIN_AR3 -to "PCIE1_SERIAL_TX[1](n)"
+set_location_assignment PIN_AN3 -to "PCIE1_SERIAL_TX[2](n)"
+set_location_assignment PIN_AL3 -to "PCIE1_SERIAL_TX[3](n)"
+set_location_assignment PIN_AG3 -to "PCIE1_SERIAL_TX[4](n)"
+set_location_assignment PIN_AE3 -to "PCIE1_SERIAL_TX[5](n)"
+set_location_assignment PIN_AC3 -to "PCIE1_SERIAL_TX[6](n)"
+set_location_assignment PIN_AA3 -to "PCIE1_SERIAL_TX[7](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[7]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Standard Edition"
+# Transceiver supplies on Storey Peak are 1.0 V (VCCR/VCCT) and 3.0 V (VCCA): its factory image runs
+# Gen3 8 GT/s and 10G QSFP, which need them. Without these Quartus assumes 0.85 V / 2.5 V for a Gen2
+# design, mis-trims the analog, and the link trains to a random width (x1/x2/x4) instead of x8.
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[7]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[7]

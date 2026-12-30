@@ -1,0 +1,6 @@
+db/
+incremental_db/
+qdb/
+*.qws
+*.rpt
+*.summary

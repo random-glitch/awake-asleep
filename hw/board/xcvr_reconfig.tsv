@@ -1,0 +1,15 @@
+# alt_xcvr_reconfig parameters of alt_xcvr_reconfig_0 in the same reference design.
+ber_en	0
+device_family	Stratix V
+enable_adce	0
+enable_analog	0
+enable_dcd	0
+enable_dcd_power_up	1
+enable_dfe	0
+enable_eyemon	0
+enable_mif	0
+enable_offset	1
+gui_cal_status_port	false
+gui_enable_pll	0
+gui_split_sizes	
+number_of_reconfig_interfaces	10

@@ -1,0 +1,491 @@
+# Full Catapult v2 ("Storey Peak") Awake-Asleep 6-layer e2-t4 card image.
+# build_aa.sh copies this QSF into build/hw/aa_build/,
+# runs quartus_map, then applies UniPHY aa_sys_ddr3_mem_p0_pin_assignments.tcl before fit.
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K2F40I3L
+set_global_assignment -name TOP_LEVEL_ENTITY aa_board
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY build/hw/aa_card3
+# Fan16 fit used seed 3; retain it for a reproducible timing build.
+set_global_assignment -name SEED 3
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP -40
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 100
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 12
+# BALANCED: with state save/restore (ID AA06_0005) HIGH PERFORMANCE EFFORT needs 17,547 of 17,260 LABs;
+# BALANCED fits at 94% ALMs, at the cost of setup slack (-1.67 ns worst-case on the DDR clock).
+set_global_assignment -name OPTIMIZATION_MODE BALANCED
+set_global_assignment -name AUTO_ROM_RECOGNITION OFF
+set_global_assignment -name AUTO_SHIFT_REGISTER_RECOGNITION OFF
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 256
+set_global_assignment -name UNIPHY_SEQUENCER_DQS_CONFIG_ENABLE ON
+set_global_assignment -name UNIPHY_TEMP_VER_CODE 1671073000
+set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to clk_r_reg
+
+# Keep the binary DC-FIFO pointers close to their M20K address registers.
+# The Gray-coded CDC pointers are deliberately excluded.
+set_instance_assignment -name MAX_FANOUT 4 -to "*cmd_fifo|in_wr_ptr[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*cmd_fifo|out_rd_ptr[*]"
+
+# Keep the high-fanout registers on the slow AFI and PCIe paths local to their
+# destinations.  These are routing-only constraints; they add no pipeline stage.
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*lay_r[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*ch0[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*ch1[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*ch2[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*ch3[*]"
+set_instance_assignment -name MAX_FANOUT 16 -to "*g_gdr*st.S_P2B"
+set_instance_assignment -name MAX_FANOUT 16 -to "*g_gdr*st.S_OUT_SQ*"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*st_wa[*]"
+set_instance_assignment -name MAX_FANOUT 16 -to "*cold_rvalid*"
+set_instance_assignment -name MAX_FANOUT 8 -to "*u_tmv*unit*30*w_q2[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*read_data_mover*cpl_tag_reg[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*dma_wr_wdalign*aligned_data_buff*PORT_B_WRITE_ENABLE_REG*"
+set_instance_assignment -name MAX_FANOUT 4 -to "*dma_wr_wdalign*AlignedRamData_o*"
+set_instance_assignment -name MAX_FANOUT 4 -to "*dma_wr_wdalign*aligned_data_buff*q_b*"
+
+set_global_assignment -name SEARCH_PATH ../rtl
+set_global_assignment -name SYSTEMVERILOG_FILE hw/board/aa_board.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/board/aa_host.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/pcie_dma_mover.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/pcie3_txs_shim.sv
+set_global_assignment -name VERILOG_MACRO "AA_PCIE3=1"
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/aa_layer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/young_match.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/tmv.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/fx_ops.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/fx_norm_quant.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/pkm_router.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/gdr_mixer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/expert_acc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/ddr3_expert_fetch.sv
+set_global_assignment -name SYSTEMVERILOG_FILE hw/rtl/sdp_ram.sv
+
+# Pre-QIP SDC must precede aa_sys.qip; post-QIP SDC follows it once all IP clocks exist.
+set_global_assignment -name SDC_FILE hw/board/aa_card_pre.sdc
+set_global_assignment -name QIP_FILE build/aa_gen3/aa_sys/synthesis/aa_sys.qip
+set_global_assignment -name SDC_FILE hw/board/aa_card_post.sdc
+
+# Board clock, LEDs, and PCIe Gen2 x8 (pcie1) pins
+# altera_pci_express.sdc otherwise auto-creates base clocks named CLK_125M before our clk125.
+set_location_assignment PIN_M23 -to CLK_125M
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+set_location_assignment PIN_A11 -to LEDS[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[0]
+set_location_assignment PIN_A10 -to LEDS[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[1]
+set_location_assignment PIN_B10 -to LEDS[2]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[2]
+set_location_assignment PIN_C10 -to LEDS[3]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[3]
+set_location_assignment PIN_C9 -to LEDS[4]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[4]
+set_location_assignment PIN_C8 -to LEDS[5]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[5]
+set_location_assignment PIN_B8 -to LEDS[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[6]
+set_location_assignment PIN_A8 -to LEDS[7]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[7]
+set_location_assignment PIN_AF6 -to CLK_PCIE1
+set_location_assignment PIN_AF5 -to "CLK_PCIE1(n)"
+set_instance_assignment -name IO_STANDARD HCSL -to CLK_PCIE1
+set_location_assignment PIN_AB28 -to PCIE1_PERSTN
+set_instance_assignment -name IO_STANDARD "2.5 V" -to PCIE1_PERSTN
+set_location_assignment PIN_AV2 -to PCIE1_SERIAL_RX[0]
+set_location_assignment PIN_AT2 -to PCIE1_SERIAL_RX[1]
+set_location_assignment PIN_AP2 -to PCIE1_SERIAL_RX[2]
+set_location_assignment PIN_AM2 -to PCIE1_SERIAL_RX[3]
+set_location_assignment PIN_AH2 -to PCIE1_SERIAL_RX[4]
+set_location_assignment PIN_AF2 -to PCIE1_SERIAL_RX[5]
+set_location_assignment PIN_AD2 -to PCIE1_SERIAL_RX[6]
+set_location_assignment PIN_AB2 -to PCIE1_SERIAL_RX[7]
+set_location_assignment PIN_AV1 -to "PCIE1_SERIAL_RX[0](n)"
+set_location_assignment PIN_AT1 -to "PCIE1_SERIAL_RX[1](n)"
+set_location_assignment PIN_AP1 -to "PCIE1_SERIAL_RX[2](n)"
+set_location_assignment PIN_AM1 -to "PCIE1_SERIAL_RX[3](n)"
+set_location_assignment PIN_AH1 -to "PCIE1_SERIAL_RX[4](n)"
+set_location_assignment PIN_AF1 -to "PCIE1_SERIAL_RX[5](n)"
+set_location_assignment PIN_AD1 -to "PCIE1_SERIAL_RX[6](n)"
+set_location_assignment PIN_AB1 -to "PCIE1_SERIAL_RX[7](n)"
+set_location_assignment PIN_AU4 -to PCIE1_SERIAL_TX[0]
+set_location_assignment PIN_AR4 -to PCIE1_SERIAL_TX[1]
+set_location_assignment PIN_AN4 -to PCIE1_SERIAL_TX[2]
+set_location_assignment PIN_AL4 -to PCIE1_SERIAL_TX[3]
+set_location_assignment PIN_AG4 -to PCIE1_SERIAL_TX[4]
+set_location_assignment PIN_AE4 -to PCIE1_SERIAL_TX[5]
+set_location_assignment PIN_AC4 -to PCIE1_SERIAL_TX[6]
+set_location_assignment PIN_AA4 -to PCIE1_SERIAL_TX[7]
+set_location_assignment PIN_AU3 -to "PCIE1_SERIAL_TX[0](n)"
+set_location_assignment PIN_AR3 -to "PCIE1_SERIAL_TX[1](n)"
+set_location_assignment PIN_AN3 -to "PCIE1_SERIAL_TX[2](n)"
+set_location_assignment PIN_AL3 -to "PCIE1_SERIAL_TX[3](n)"
+set_location_assignment PIN_AG3 -to "PCIE1_SERIAL_TX[4](n)"
+set_location_assignment PIN_AE3 -to "PCIE1_SERIAL_TX[5](n)"
+set_location_assignment PIN_AC3 -to "PCIE1_SERIAL_TX[6](n)"
+set_location_assignment PIN_AA3 -to "PCIE1_SERIAL_TX[7](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to PCIE1_SERIAL_TX[7]
+
+# 72-bit ECC DDR3-1600 (4 GiB) + OCT RZQ pin locations
+set_location_assignment PIN_J28 -to memory_mem_ba[0]
+set_location_assignment PIN_K21 -to memory_mem_ba[1]
+set_location_assignment PIN_L26 -to memory_mem_ba[2]
+set_location_assignment PIN_J27 -to memory_mem_a[0]
+set_location_assignment PIN_J21 -to memory_mem_a[1]
+set_location_assignment PIN_J29 -to memory_mem_a[2]
+set_location_assignment PIN_L28 -to memory_mem_a[3]
+set_location_assignment PIN_P26 -to memory_mem_a[4]
+set_location_assignment PIN_M26 -to memory_mem_a[5]
+set_location_assignment PIN_N25 -to memory_mem_a[6]
+set_location_assignment PIN_P25 -to memory_mem_a[7]
+set_location_assignment PIN_N22 -to memory_mem_a[8]
+set_location_assignment PIN_N26 -to memory_mem_a[9]
+set_location_assignment PIN_K27 -to memory_mem_a[10]
+set_location_assignment PIN_L27 -to memory_mem_a[11]
+set_location_assignment PIN_N27 -to memory_mem_a[12]
+set_location_assignment PIN_M27 -to memory_mem_a[13]
+set_location_assignment PIN_N21 -to memory_mem_a[14]
+set_location_assignment PIN_K28 -to memory_mem_a[15]
+set_location_assignment PIN_L24 -to memory_mem_cas_n[0]
+set_location_assignment PIN_J23 -to memory_mem_ck[0]
+set_location_assignment PIN_J24 -to memory_mem_ck_n[0]
+set_location_assignment PIN_K24 -to memory_mem_cke[0]
+set_location_assignment PIN_N23 -to memory_mem_cs_n[0]
+set_location_assignment PIN_N33 -to memory_mem_dm[0]
+set_location_assignment PIN_C34 -to memory_mem_dm[2]
+set_location_assignment PIN_B34 -to oct_rzqin
+set_location_assignment PIN_M21 -to memory_mem_odt[0]
+set_location_assignment PIN_L21 -to memory_mem_ras_n[0]
+set_location_assignment PIN_L20 -to memory_mem_reset_n
+set_location_assignment PIN_P23 -to memory_mem_we_n[0]
+set_location_assignment PIN_N32 -to memory_mem_dqs[0]
+set_location_assignment PIN_M32 -to memory_mem_dqs_n[0]
+set_location_assignment PIN_R32 -to memory_mem_dq[0]
+set_location_assignment PIN_P32 -to memory_mem_dq[1]
+set_location_assignment PIN_M33 -to memory_mem_dq[2]
+set_location_assignment PIN_T31 -to memory_mem_dq[3]
+set_location_assignment PIN_N34 -to memory_mem_dq[4]
+set_location_assignment PIN_P34 -to memory_mem_dq[5]
+set_location_assignment PIN_L34 -to memory_mem_dq[6]
+set_location_assignment PIN_L33 -to memory_mem_dq[7]
+set_location_assignment PIN_D33 -to memory_mem_dq[16]
+set_location_assignment PIN_C33 -to memory_mem_dq[17]
+set_location_assignment PIN_B32 -to memory_mem_dq[18]
+set_location_assignment PIN_A32 -to memory_mem_dq[19]
+set_location_assignment PIN_A34 -to memory_mem_dq[20]
+set_location_assignment PIN_A35 -to memory_mem_dq[21]
+set_location_assignment PIN_A36 -to memory_mem_dq[22]
+set_location_assignment PIN_A37 -to memory_mem_dq[23]
+set_location_assignment PIN_E34 -to memory_mem_dqs[2]
+set_location_assignment PIN_D34 -to memory_mem_dqs_n[2]
+set_location_assignment PIN_H34 -to memory_mem_dm[1]
+set_location_assignment PIN_G32 -to memory_mem_dq[10]
+set_location_assignment PIN_K33 -to memory_mem_dq[11]
+set_location_assignment PIN_J33 -to memory_mem_dq[12]
+set_location_assignment PIN_G34 -to memory_mem_dq[13]
+set_location_assignment PIN_K34 -to memory_mem_dq[14]
+set_location_assignment PIN_J34 -to memory_mem_dq[15]
+set_location_assignment PIN_F32 -to memory_mem_dq[8]
+set_location_assignment PIN_G33 -to memory_mem_dq[9]
+set_location_assignment PIN_F33 -to memory_mem_dqs[1]
+set_location_assignment PIN_E33 -to memory_mem_dqs_n[1]
+set_location_assignment PIN_E30 -to memory_mem_dm[3]
+set_location_assignment PIN_D31 -to memory_mem_dqs[3]
+set_location_assignment PIN_C31 -to memory_mem_dqs_n[3]
+set_location_assignment PIN_B31 -to memory_mem_dq[31]
+set_location_assignment PIN_A31 -to memory_mem_dq[30]
+set_location_assignment PIN_D30 -to memory_mem_dq[29]
+set_location_assignment PIN_C30 -to memory_mem_dq[28]
+set_location_assignment PIN_F30 -to memory_mem_dq[27]
+set_location_assignment PIN_E31 -to memory_mem_dq[26]
+set_location_assignment PIN_H31 -to memory_mem_dq[25]
+set_location_assignment PIN_G31 -to memory_mem_dq[24]
+set_location_assignment PIN_D28 -to memory_mem_dm[4]
+set_location_assignment PIN_H29 -to memory_mem_dqs[4]
+set_location_assignment PIN_G29 -to memory_mem_dqs_n[4]
+set_location_assignment PIN_E28 -to memory_mem_dq[32]
+set_location_assignment PIN_H28 -to memory_mem_dq[33]
+set_location_assignment PIN_G28 -to memory_mem_dq[34]
+set_location_assignment PIN_C28 -to memory_mem_dq[35]
+set_location_assignment PIN_B28 -to memory_mem_dq[36]
+set_location_assignment PIN_A28 -to memory_mem_dq[37]
+set_location_assignment PIN_B29 -to memory_mem_dq[38]
+set_location_assignment PIN_A29 -to memory_mem_dq[39]
+set_location_assignment PIN_G27 -to memory_mem_dqs[5]
+set_location_assignment PIN_F27 -to memory_mem_dqs_n[5]
+set_location_assignment PIN_E24 -to memory_mem_dqs[6]
+set_location_assignment PIN_E25 -to memory_mem_dqs_n[6]
+set_location_assignment PIN_E27 -to memory_mem_dm[5]
+set_location_assignment PIN_G26 -to memory_mem_dq[40]
+set_location_assignment PIN_F26 -to memory_mem_dq[41]
+set_location_assignment PIN_H26 -to memory_mem_dq[42]
+set_location_assignment PIN_D27 -to memory_mem_dq[43]
+set_location_assignment PIN_B26 -to memory_mem_dq[44]
+set_location_assignment PIN_A26 -to memory_mem_dq[45]
+set_location_assignment PIN_C26 -to memory_mem_dq[46]
+set_location_assignment PIN_C27 -to memory_mem_dq[47]
+set_location_assignment PIN_D25 -to memory_mem_dm[6]
+set_location_assignment PIN_G24 -to memory_mem_dq[48]
+set_location_assignment PIN_F24 -to memory_mem_dq[49]
+set_location_assignment PIN_G25 -to memory_mem_dq[50]
+set_location_assignment PIN_D24 -to memory_mem_dq[51]
+set_location_assignment PIN_C24 -to memory_mem_dq[52]
+set_location_assignment PIN_C25 -to memory_mem_dq[53]
+set_location_assignment PIN_B25 -to memory_mem_dq[54]
+set_location_assignment PIN_A25 -to memory_mem_dq[55]
+set_location_assignment PIN_F23 -to memory_mem_dqs[7]
+set_location_assignment PIN_E23 -to memory_mem_dqs_n[7]
+set_location_assignment PIN_D22 -to memory_mem_dm[7]
+set_location_assignment PIN_H23 -to memory_mem_dq[56]
+set_location_assignment PIN_G23 -to memory_mem_dq[57]
+set_location_assignment PIN_H22 -to memory_mem_dq[58]
+set_location_assignment PIN_C22 -to memory_mem_dq[59]
+set_location_assignment PIN_B22 -to memory_mem_dq[60]
+set_location_assignment PIN_A22 -to memory_mem_dq[61]
+set_location_assignment PIN_B23 -to memory_mem_dq[62]
+set_location_assignment PIN_A23 -to memory_mem_dq[63]
+set_location_assignment PIN_G21 -to memory_mem_dqs[8]
+set_location_assignment PIN_F21 -to memory_mem_dqs_n[8]
+set_location_assignment PIN_D21 -to memory_mem_dm[8]
+set_location_assignment PIN_F20 -to memory_mem_dq[64]
+set_location_assignment PIN_E20 -to memory_mem_dq[65]
+set_location_assignment PIN_G20 -to memory_mem_dq[66]
+set_location_assignment PIN_C20 -to memory_mem_dq[67]
+set_location_assignment PIN_C21 -to memory_mem_dq[68]
+set_location_assignment PIN_E21 -to memory_mem_dq[69]
+set_location_assignment PIN_B20 -to memory_mem_dq[70]
+set_location_assignment PIN_A20 -to memory_mem_dq[71]
+
+
+# Transceiver supplies on Storey Peak are 1.0 V (VCCR/VCCT) and 3.0 V (VCCA): its factory image runs
+# Gen3 8 GT/s and 10G QSFP, which need them. Without these Quartus assumes 0.85 V / 2.5 V for a Gen2
+# design, mis-trims the analog, and the link trains to a random width (x1/x2/x4) instead of x8.
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[0]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[1]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[2]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[3]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[4]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[5]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[6]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_RX[7]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[0]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[1]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[2]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[3]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[4]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[5]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[6]
+set_instance_assignment -name XCVR_VCCR_VCCT_VOLTAGE 1_0V -to PCIE1_SERIAL_TX[7]
+set_instance_assignment -name XCVR_VCCA_VOLTAGE 3_0V -to PCIE1_SERIAL_TX[7]
+
+# Fan6: localize the generated PCIe AVMM DMA registers implicated by fan2 STA.
+# Low-fanout completion/header bits use 1/2 so copies can be placed near each
+# destination; wide FIFO/count registers remain at 4/8 to limit duplication.
+set_instance_assignment -name MAX_FANOUT 1 -to "*rxm_cpl_data_reg[23]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rxm_cpl_data_reg[9]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*rx_input_data_reg4[186]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_tlp_dw3_reg[11]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*rx_input_fifo*fifo_reg[0][9]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][72]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][74]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][75]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*rx_input_fifo*fifo_reg[3][186]"
+# Fan16 enumerates receive-FIFO count bits below; the old wildcard
+# would shadow the per-bit assignments and miss synthesized copies.
+set_instance_assignment -name MAX_FANOUT 4 -to "*rd_status_fifo*fifo_count[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*desc_outstanding_reads_queue*fifo_count[*]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*avmm_burst_cntr[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*cpl_data_count[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*dma_wr_wdalign*wralign_data_reg[195]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*dma_wr_wdalign*wralign_data_state*"
+set_instance_assignment -name MAX_FANOUT 2 -to "*dma_wr_readmem*wr_data_buff*PORT_B_WRITE_ENABLE_REG*"
+
+# Fan7: localize the remaining high-fanout AFI address/control/data registers.
+# Fan2 still has long register-to-RAM and register-to-lane paths after the
+# arithmetic split.  These are routing-only constraints; no pipeline stage is added.
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*acc_wa[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*acc_we"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*sh_new[*]"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*sh_ge24"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*lane_l[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*g_gdr*st_wd[*]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*tap_data[*]"
+
+
+# Fan14: retain the fan7 placement/routing baseline and duplicate the receive
+# completion bits implicated by both the fan7 request-chain paths and the fan13
+# rx_input_fifo -> avmm_burst_cntr paths.  No pipeline stage is added.
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*is_cpl_wd"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*RxFifoRdReq_o"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*RxFifoRdReq_o~*"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*always120~0"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][2]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][24]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][27]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][7]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][25]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][26]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][28]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][30]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][6]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][73]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][76]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][77]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][78]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_reg[0][79]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*latch_header_reg2"
+set_instance_assignment -name MAX_FANOUT 1 -to "*write_desc_fifo*fifo_count[0]"
+# Fan13 AFI hot residual: DDR response bits feeding young-match arithmetic.
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[463]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[287]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[215]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[112]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[267]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[476]"
+
+
+# Fan16 keeps fan14's receive-data-bit duplication (including bits 2, 24, 25,
+# 27, 30 and 79) rather than repeating fan15's area-saving relaxation.  The
+# appended tail adds the fan14-report-driven count/control duplication and the
+# inexpensive DDR response-bit targets.  No RTL or pipeline stage is changed.
+# Fan16 PCIe residuals are now FIFO-count/control paths.  Base-node
+# patterns constrain newly synthesized nodes; exact fitted copy names
+# avoid a trailing wildcard matching each new ~SynDup copy again.
+# The latter would otherwise recursively duplicate the FIFO counters.
+set_instance_assignment -name MAX_FANOUT 2 -to "*rx_input_fifo*fifo_count[1]"
+set_instance_assignment -name MAX_FANOUT 2 -to "*rx_input_fifo*fifo_count[3]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*rx_input_fifo*fifo_count[4]"
+set_instance_assignment -name MAX_FANOUT 2 -to "*rx_input_fifo*fifo_count[2]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*rx_input_fifo*fifo_count[0]"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[1]~SynDup"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[1]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[1]~SynDup_1DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[1]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[1]~SynDup_2DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[4]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[2]~SynDup"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[2]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[2]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[2]~SynDup_2DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_1DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_2DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_hip_interface:hip_inf|altpcie_fifo:rx_input_fifo|fifo_count[0]~SynDup_3DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 2 -to "*read_desc_fifo*fifo_count[3]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_desc_fifo*fifo_count[2]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_desc_fifo*fifo_count[1]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_desc_fifo*fifo_count[0]"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_dma_rd:read_data_mover|altpcie_fifo:read_desc_fifo|fifo_count[0]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 2 -to "*write_desc_fifo*fifo_count[0]"
+set_instance_assignment -name MAX_FANOUT 2 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_dma_wr_2:write_data_mover_2|altpcieav_dma_wr_readmem_2:dma_wr_readmem|altpcie_fifo:write_desc_fifo|fifo_count[0]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "*read_data_mover*rd_cpl_state[2]"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_sys:sys|altpcie_256_hip_avmm_hwtcl:pcie1|altpcieav_256_app:altpcieav_256_app|altpcieav_dma_rd:read_data_mover|rd_cpl_state[2]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "*read_data_mover*avmmwr_data_fifo_ok_reg"
+set_instance_assignment -name MAX_FANOUT 2 -to "*read_data_mover*avmm_burst_cnt_reg[2]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*avmm_burst_cnt_reg[1]"
+set_instance_assignment -name MAX_FANOUT 2 -to "*read_data_mover*avmm_burst_cnt_reg[3]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*read_data_mover*avmm_burst_cnt_reg[0]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*u_state_ram*address_reg_b[1]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*u_state_ram*address_reg_b[3]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*u_state_ram*address_reg_b[2]"
+set_instance_assignment -name MAX_FANOUT 4 -to "*u_state_ram*address_reg_b[0]"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[3].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[1]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[3].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[0]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[2].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[1]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[1].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[1]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[1].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[2]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[0].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[1]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[0].u_head|sdp_ram:u_state_ram|altsyncram:mem_rtl_0|altsyncram_1uq1:auto_generated|address_reg_b[0]~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "*g_gdr*row_we"
+set_instance_assignment -name MAX_FANOUT 8 -to "*g_gdr*st.S_PASS1"
+set_instance_assignment -name MAX_FANOUT 8 -to "aa_host:host|aa_layer:u_eng|gdr_head:g_gdr[3].u_head|st.S_PASS1~DUPLICATE"
+set_instance_assignment -name MAX_FANOUT 4 -to "*host*cfg_layer[0]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[257]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[113]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[231]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[480]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[228]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[48]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[439]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[81]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[406]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[298]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[226]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[76]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[291]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[398]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[254]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[214]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[106]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[464]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[390]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[311]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[283]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[161]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[133]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[99]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[98]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[60]"
+set_instance_assignment -name MAX_FANOUT 1 -to "*ddr_br*rsp_readdata[57]"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[267]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[267]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[267]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[267]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[267]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[476]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[476]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[476]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[476]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[476]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[112]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[112]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[112]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[112]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[112]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[287]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[287]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[287]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[287]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[287]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[215]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[215]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[215]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[215]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[215]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[463]~SynDup"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[463]~SynDup_1"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[463]~SynDup_2"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[463]~SynDup_3"
+set_instance_assignment -name MAX_FANOUT 1 -to "aa_sys:sys|altera_avalon_mm_bridge:ddr_br|rsp_readdata[463]~SynDup_4"
+set_instance_assignment -name MAX_FANOUT 4 -to "*read_desc_fifo*fifo_count[4]"
